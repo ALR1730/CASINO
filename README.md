@@ -5,14 +5,18 @@
 
 ---
 
-## 1. Documentación Oficial del Repositorio
+## 1. Centro de Documentación (`docs/`)
 
-| # | Documento | Alcance |
-| :---: | :--- | :--- |
-| **01** | [01_gobernanza_de_ingenier_a_y_est_ndares_alr_proyecto_p_ker.md](./01_gobernanza_de_ingenier_a_y_est_ndares_alr_proyecto_p_ker.md) | Normativa v5.2.0: Protocolos `ALPHA`, `BETA`, `GAMMA`, `DELTA`, `EPSILON`, `ZETA` y `QA & TDD`. |
-| **02** | [02_plan_maestro_de_arquitectura_y_sprints_v2_1_0.md](./02_plan_maestro_de_arquitectura_y_sprints_v2_1_0.md) | Plan Maestro v2.1.0: ADRs, topología AWS/GameLift/Cloudflare y 6 Sprints (11 semanas). |
-| **03** | [03_marco_legal_presupuesto_y_operaci_n_en_dos_fases_v3_1_0.md](./03_marco_legal_presupuesto_y_operaci_n_en_dos_fases_v3_1_0.md) | Marco Legal v3.1.0: Cortafuegos Fase 1 (`PLAY_CHIPS` vs `PROMO_PRIZE_USD`) y gatillos Fase 2 (`REAL_TOKENS`). |
-| **04** | [04_contrato_ejecucion_dia_1_sprint_1_alpha.md](./04_contrato_ejecucion_dia_1_sprint_1_alpha.md) | Contrato de Ejecución congelado del Día 1 / Sprint 1 (Solución `.NET 9`, SQL `v1` y DTOs C#/Dart). |
+Toda la documentación oficial, legal, arquitectónica y de sprints está centralizada en [`docs/README.md`](./docs/README.md):
+
+| Categoría | Documento Principal |
+| :--- | :--- |
+| **Índice Maestro** | [docs/README.md](./docs/README.md) *(incluye guía rápida para guardar futuros documentos)* |
+| **01. Gobernanza** | [01_gobernanza_ingenieria_y_estandares_alr.md](./docs/01-governance/01_gobernanza_ingenieria_y_estandares_alr.md) |
+| **02. Arquitectura** | [02_plan_maestro_arquitectura_y_sprints_v2_1_0.md](./docs/02-architecture/02_plan_maestro_arquitectura_y_sprints_v2_1_0.md) · [ADRs](./docs/02-architecture/adrs/README.md) |
+| **03. Legal y Finanzas** | [03_marco_legal_presupuesto_y_operacion_dos_fases_v3_1_0.md](./docs/03-legal-and-finance/03_marco_legal_presupuesto_y_operacion_dos_fases_v3_1_0.md) |
+| **04. Sprint 1 (Activo)** | [01_contrato_ejecucion_dia_1_alpha.md](./docs/04-sprints/sprint-01/01_contrato_ejecucion_dia_1_alpha.md) · [02_manual_ejecucion_nominal_sprint_1.md](./docs/04-sprints/sprint-01/02_manual_ejecucion_nominal_sprint_1.md) |
+| **05. Operaciones / DR** | [Runbooks y SOPs](./docs/05-operations-and-runbooks/README.md) |
 
 ---
 
@@ -45,31 +49,24 @@
 
 ```plaintext
 .
-├── .alr/specs/                         # Contratos de Ejecución en disco (Protocolo ALPHA)
+├── .alr/specs/                         # Especificaciones técnicas por PR (Protocolo ALPHA)
 ├── .github/                            # Pipeline CI (.NET 9) y plantilla de PR (EPSILON + ZETA)
+├── docs/                               # Centro único de documentación escalable
+│   ├── 01-governance/                  # Normativa de ingeniería y protocolos ALR
+│   ├── 02-architecture/                # Plan maestro y carpeta adrs/
+│   ├── 03-legal-and-finance/           # Marco regulatorio, presupuestos y compliance
+│   ├── 04-sprints/                     # Carpetas sprint-01/ .. sprint-06/
+│   └── 05-operations-and-runbooks/     # Runbooks AWS/PITR y SOPs operativos
 ├── infra/terraform/                    # IaC AWS + Cloudflare [Angel]
 ├── lib/                                # Cliente Flutter Multi-Plataforma Zero-Trust [Josué]
 │   └── core/contracts/v1_contracts.dart
 ├── migrations/                         # Esquemas e invariantes SQL PostgreSQL [Cristian + Ray]
 │   └── 001_sprint1_identity_and_ledger.sql
 ├── src/
-│   ├── BuildingBlocks/
-│   │   ├── Core.Domain/                # Primitivas puras, Result<T>, UUIDv7 [Angel]
-│   │   ├── Core.Gaming.Contracts/      # Puertos multi-juego + DTOs congelados V1 [Angel + Ray]
-│   │   └── Core.Infrastructure/        # CSPRNG, telemetría y base de infraestructura [Angel + Cristian]
-│   ├── Modules/
-│   │   ├── Identity.Kyc/               # Auth JWT <=15m, Refresh Rotation, 18+, KYC [Angel + Ray]
-│   │   ├── Finance.Ledger/             # Doble Partida inmutable en 3 dominios [Ray + Cristian]
-│   │   ├── Games.Poker/                # Dominio puro de Póker + aplicación autoritativa [Cristian + Angel]
-│   │   ├── Competition.Arena/          # Orquestación GameLift, Sit & Go, Freerolls [Angel + Cristian]
-│   │   ├── Social.Profile/             # Perfil, stats, amigos, rankings Redis [Cristian + Angel]
-│   │   └── Security.AntiFraud/         # Device fingerprint, IP velocity, ventana 24-48h [Angel + Cristian]
+│   ├── BuildingBlocks/                 # Core.Domain, Core.Gaming.Contracts, Core.Infrastructure
+│   ├── Modules/                        # Identity.Kyc, Finance.Ledger, Games.Poker, Arena, Profile, AntiFraud
 │   ├── GameServer.Host/                # Host autoritativo .NET 9 para Amazon GameLift [Angel]
 │   └── WebApi.Gateway/                 # Delivery HTTP sin lógica de negocio [Angel]
-├── tests/
-│   ├── Architecture.Tests/             # Gate automático NetArchTest (Protocolo BETA)
-│   ├── Identity.Kyc.Domain.Tests/      # TDD Identidad y 18+
-│   ├── Finance.Ledger.Domain.Tests/    # TDD Doble Partida y Cortafuegos Legal (>= 95%)
-│   └── Games.Poker.Domain.Tests/       # TDD Baraja y Cartas (>= 95%)
+├── tests/                              # Architecture.Tests + suites TDD de dominio
 └── web_portal/prizes_portal/           # Portal web desacoplado prizes.tudominio.com [Josué + Ray]
 ```
