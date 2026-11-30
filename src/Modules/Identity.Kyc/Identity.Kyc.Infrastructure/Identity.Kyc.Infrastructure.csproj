@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Core.Infrastructure\Core.Infrastructure.csproj" />
+    <ProjectReference Include="..\Identity.Kyc.Application\Identity.Kyc.Application.csproj" />
+    <ProjectReference Include="..\Identity.Kyc.Domain\Identity.Kyc.Domain.csproj" />
+  </ItemGroup>
+</Project>

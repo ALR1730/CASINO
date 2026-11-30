@@ -1,0 +1,35 @@
+name: ALR Platform CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-backend:
+    name: Lint -> Test -> Build (.NET 9)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 9 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+
+      - name: Restore dependencies
+        run: dotnet restore AlrPokerPlatform.sln
+
+      - name: Verify code formatting (GAMMA)
+        run: dotnet format AlrPokerPlatform.sln --verify-no-changes --no-restore
+
+      - name: Build with zero warnings (GAMMA)
+        run: dotnet build AlrPokerPlatform.sln --configuration Release --no-restore
+
+      - name: Run Architecture & TDD test suites (BETA + QA)
+        run: dotnet test AlrPokerPlatform.sln --configuration Release --no-build --verbosity normal --collect:"XPlat Code Coverage"

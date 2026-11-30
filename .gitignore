@@ -1,0 +1,74 @@
+# ============================================================================
+# ALR COMPANY — AlrPokerPlatform (.NET 9 + Flutter + PostgreSQL + Terraform)
+# ============================================================================
+
+# .NET Build & Test Artifacts
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+TestResults/
+coverage*.xml
+coverage*.json
+coverage*.info
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.DotSettings.user
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Secrets & Local Environment (Protocolo DELTA — Cero Secretos)
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+*.pfx
+*.pem
+*.key
+*.crt
+*.p12
+secrets.json
+
+# Flutter / Dart / Mobile / Web Portal
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+**/ios/Pods/
+**/ios/.symlinks/
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+*.jks
+*.keystore
+
+# Infrastructure / Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# OS Junk
+.DS_Store
+Thumbs.db
+Desktop.ini

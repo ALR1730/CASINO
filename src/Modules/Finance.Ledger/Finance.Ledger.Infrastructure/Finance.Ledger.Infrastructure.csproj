@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\Core.Infrastructure\Core.Infrastructure.csproj" />
+    <ProjectReference Include="..\Finance.Ledger.Application\Finance.Ledger.Application.csproj" />
+    <ProjectReference Include="..\Finance.Ledger.Domain\Finance.Ledger.Domain.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Core.Domain\Core.Domain.csproj" />
+    <ProjectReference Include="..\Core.Gaming.Contracts\Core.Gaming.Contracts.csproj" />
+  </ItemGroup>
+</Project>

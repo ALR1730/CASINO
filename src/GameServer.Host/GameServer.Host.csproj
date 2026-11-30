@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BuildingBlocks\Core.Domain\Core.Domain.csproj" />
+    <ProjectReference Include="..\BuildingBlocks\Core.Gaming.Contracts\Core.Gaming.Contracts.csproj" />
+    <ProjectReference Include="..\Modules\Games.Poker\Games.Poker.Application\Games.Poker.Application.csproj" />
+  </ItemGroup>
+</Project>

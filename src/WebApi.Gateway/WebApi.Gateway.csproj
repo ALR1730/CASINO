@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="..\BuildingBlocks\Core.Domain\Core.Domain.csproj" />
+    <ProjectReference Include="..\BuildingBlocks\Core.Gaming.Contracts\Core.Gaming.Contracts.csproj" />
+    <ProjectReference Include="..\Modules\Identity.Kyc\Identity.Kyc.Application\Identity.Kyc.Application.csproj" />
+    <ProjectReference Include="..\Modules\Finance.Ledger\Finance.Ledger.Application\Finance.Ledger.Application.csproj" />
+    <ProjectReference Include="..\Modules\Games.Poker\Games.Poker.Application\Games.Poker.Application.csproj" />
+  </ItemGroup>
+</Project>
