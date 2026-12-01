@@ -8,6 +8,7 @@
 
 ### `01-governance/` — Gobernanza y Estándares de Ingeniería
 - [01_gobernanza_ingenieria_y_estandares_alr.md](./01-governance/01_gobernanza_ingenieria_y_estandares_alr.md) — Normativa oficial v5.2.0 (`ALPHA`, `BETA`, `GAMMA`, `DELTA`, `EPSILON`, `ZETA`, `QA & TDD`).
+- [02_regla_tamano_commits_y_prs.md](./01-governance/02_regla_tamano_commits_y_prs.md) — Límite obligatorio de tamaño (`<= 100` líneas/commit y `<= 1,000` líneas/PR).
 
 ### `02-architecture/` — Arquitectura Maestra y Decisiones (ADRs)
 - [02_plan_maestro_arquitectura_y_sprints_v2_1_0.md](./02-architecture/02_plan_maestro_arquitectura_y_sprints_v2_1_0.md) — Topología AWS + GameLift + Cloudflare, módulos `.NET 9` / `Flutter` y hoja de ruta de 6 Sprints (11 semanas).
