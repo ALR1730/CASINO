@@ -1,0 +1,15 @@
+aws_region     = "us-east-1"
+environment    = "staging"
+project_slug   = "alr-poker"
+vpc_cidr       = "10.40.0.0/16"
+rds_multi_az   = false
+redis_multi_az = false
+
+# Habilitar en PR 3 tras subir imagenes Docker de WebApi.Gateway y GameServer.Host a ECR
+api_desired_count     = 0
+enable_gamelift_fleet = false
+
+# Habilitar cuando el Zone ID y CLOUDFLARE_API_TOKEN esten disponibles en variables de entorno
+enable_cloudflare      = false
+cloudflare_domain_name = "tudominio.com"
+blocked_country_codes  = ["CU", "IR", "KP", "SY"]
