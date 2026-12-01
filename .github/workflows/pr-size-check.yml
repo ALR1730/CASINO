@@ -1,0 +1,47 @@
+name: ALR PR Size Guard
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-size-guard:
+    name: Enforce <=100 Lines/Commit & <=1000 Lines/PR
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full git history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate PR and commit line limits
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          MAX_PR_LINES=1000
+          MAX_COMMIT_LINES=100
+          failed=0
+
+          pr_lines=$(git diff --numstat "${BASE_SHA}...${HEAD_SHA}" | awk '{if ($1 != "-") a += $1; if ($2 != "-") d += $2} END {print a + d + 0}')
+          echo "Total PR diff lines: ${pr_lines} (limit: ${MAX_PR_LINES})"
+          if [ "$pr_lines" -gt "$MAX_PR_LINES" ]; then
+            echo "::error::PR exceeds ${MAX_PR_LINES} changed lines (${pr_lines}). Split into stacked/atomic PRs."
+            failed=1
+          fi
+
+          for sha in $(git rev-list --no-merges "${BASE_SHA}..${HEAD_SHA}"); do
+            commit_lines=$(git show --numstat --format="" "$sha" | awk '{if ($1 != "-") a += $1; if ($2 != "-") d += $2} END {print a + d + 0}')
+            subject=$(git log -1 --format="%s" "$sha")
+            echo "Commit ${sha:0:7}: ${commit_lines} lines — ${subject}"
+            if [ "$commit_lines" -gt "$MAX_COMMIT_LINES" ]; then
+              echo "::error::Commit ${sha:0:7} exceeds ${MAX_COMMIT_LINES} changed lines (${commit_lines})."
+              failed=1
+            fi
+          done
+
+          exit "$failed"
