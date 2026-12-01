@@ -280,7 +280,7 @@ resource "aws_vpc_security_group_ingress_rule" "rds_from_gamelift" {
   referenced_security_group_id = aws_security_group.gamelift.id
   from_port                    = 5432
   to_port                      = 5432
-  ip_protocol       = "tcp"
+  ip_protocol                  = "tcp"
 }
 
 resource "aws_security_group" "redis" {

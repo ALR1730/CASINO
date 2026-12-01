@@ -221,8 +221,8 @@ data "aws_iam_policy_document" "github_deploy_permissions" {
   }
 
   statement {
-    sid     = "EcrPushStaging"
-    effect  = "Allow"
+    sid    = "EcrPushStaging"
+    effect = "Allow"
     actions = [
       "ecr:BatchCheckLayerAvailability",
       "ecr:CompleteLayerUpload",
@@ -236,8 +236,8 @@ data "aws_iam_policy_document" "github_deploy_permissions" {
   }
 
   statement {
-    sid     = "EcsStagingDeploy"
-    effect  = "Allow"
+    sid    = "EcsStagingDeploy"
+    effect = "Allow"
     actions = [
       "ecs:DescribeServices",
       "ecs:UpdateService",
@@ -248,8 +248,8 @@ data "aws_iam_policy_document" "github_deploy_permissions" {
   }
 
   statement {
-    sid     = "PassRoleToEcs"
-    effect  = "Allow"
+    sid    = "PassRoleToEcs"
+    effect = "Allow"
     actions = [
       "iam:PassRole"
     ]

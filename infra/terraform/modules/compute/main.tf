@@ -166,8 +166,8 @@ resource "aws_iam_role" "ecs_task" {
 
 data "aws_iam_policy_document" "ecs_task_runtime" {
   statement {
-    sid     = "AvatarsBucketAccess"
-    effect  = "Allow"
+    sid    = "AvatarsBucketAccess"
+    effect = "Allow"
     actions = [
       "s3:GetObject",
       "s3:PutObject",
@@ -177,8 +177,8 @@ data "aws_iam_policy_document" "ecs_task_runtime" {
   }
 
   statement {
-    sid     = "GameLiftSessionOrchestration"
-    effect  = "Allow"
+    sid    = "GameLiftSessionOrchestration"
+    effect = "Allow"
     actions = [
       "gamelift:CreateGameSession",
       "gamelift:CreatePlayerSession",
@@ -287,9 +287,9 @@ resource "aws_ecs_task_definition" "webapi" {
 
   container_definitions = jsonencode([
     {
-      name         = "webapi-gateway"
-      image        = "${aws_ecr_repository.webapi_gateway.repository_url}:${var.webapi_image_tag}"
-      essential    = true
+      name      = "webapi-gateway"
+      image     = "${aws_ecr_repository.webapi_gateway.repository_url}:${var.webapi_image_tag}"
+      essential = true
       portMappings = [
         {
           containerPort = 8080
@@ -315,7 +315,7 @@ resource "aws_ecs_task_definition" "webapi" {
           value = var.redis_endpoint
         }
       ]
-      secrets          = local.container_secrets
+      secrets = local.container_secrets
       logConfiguration = {
         logDriver = "awslogs"
         options = {
@@ -382,8 +382,8 @@ data "aws_iam_policy_document" "gamelift_fleet" {
   }
 
   statement {
-    sid     = "EcrPullGameServer"
-    effect  = "Allow"
+    sid    = "EcrPullGameServer"
+    effect = "Allow"
     actions = [
       "ecr:BatchCheckLayerAvailability",
       "ecr:GetDownloadUrlForLayer",
@@ -393,8 +393,8 @@ data "aws_iam_policy_document" "gamelift_fleet" {
   }
 
   statement {
-    sid     = "CloudWatchLogsWrite"
-    effect  = "Allow"
+    sid    = "CloudWatchLogsWrite"
+    effect = "Allow"
     actions = [
       "logs:CreateLogGroup",
       "logs:CreateLogStream",
