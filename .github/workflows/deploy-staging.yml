@@ -1,0 +1,78 @@
+name: ALR Staging Deploy (OIDC -> ECR -> ECS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: "Immutable image tag (defaults to commit SHA)"
+        required: false
+        type: string
+      deploy_webapi:
+        description: "Build, push, and roll out WebApi.Gateway"
+        required: true
+        default: true
+        type: boolean
+      deploy_gameserver:
+        description: "Build and push GameServer.Host image to ECR"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy-staging:
+    name: Build & Deploy Staging Containers
+    if: vars.AWS_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION || 'us-east-1' }}
+
+      - name: Login to Amazon ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Resolve immutable image tag
+        id: meta
+        run: |
+          TAG="${{ inputs.image_tag }}"
+          if [ -z "$TAG" ]; then
+            TAG="${GITHUB_SHA::12}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      - name: Build & Push WebApi.Gateway
+        if: inputs.deploy_webapi
+        run: |
+          if [ ! -f "src/WebApi.Gateway/Dockerfile" ]; then
+            echo "Dockerfile src/WebApi.Gateway/Dockerfile not present yet (scheduled for PR 3)."
+            exit 1
+          fi
+          IMAGE="${{ steps.ecr.outputs.registry }}/alr-poker-staging-webapi-gateway:${{ steps.meta.outputs.tag }}"
+          docker build -f src/WebApi.Gateway/Dockerfile -t "$IMAGE" .
+          docker push "$IMAGE"
+          aws ecs update-service \
+            --cluster "${{ vars.ECS_CLUSTER_NAME || 'alr-poker-staging-cluster' }}" \
+            --service "${{ vars.ECS_WEBAPI_SERVICE || 'alr-poker-staging-webapi-service' }}" \
+            --force-new-deployment
+
+      - name: Build & Push GameServer.Host
+        if: inputs.deploy_gameserver
+        run: |
+          if [ ! -f "src/GameServer.Host/Dockerfile" ]; then
+            echo "Dockerfile src/GameServer.Host/Dockerfile not present yet (scheduled for PR 3)."
+            exit 1
+          fi
+          IMAGE="${{ steps.ecr.outputs.registry }}/alr-poker-staging-gameserver-host:${{ steps.meta.outputs.tag }}"
+          docker build -f src/GameServer.Host/Dockerfile -t "$IMAGE" .
+          docker push "$IMAGE"
