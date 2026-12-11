@@ -1,6 +1,8 @@
 using System.Text.Json;
 using Core.Contracts.V1;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using WebApi.Gateway.Composition;
+using WebApi.Gateway.Endpoints;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +15,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 });
 
 builder.Services.AddHealthChecks();
+builder.Services.AddIdentityGateway(builder.Configuration, builder.Environment);
 
 WebApplication app = builder.Build();
 
@@ -43,6 +46,8 @@ app.MapGet("/api/v1/contracts/meta", () => Results.Ok(new
     minimumLegalAgeYears = ContractConstants.MinimumLegalAgeYears,
     realMoneyEnabledDefault = false
 }));
+
+app.MapAuthEndpoints();
 
 await app.RunAsync();
 
