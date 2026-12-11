@@ -8,11 +8,10 @@ Los `ADR-001` al `ADR-006` están formalizados en [02_plan_maestro_arquitectura_
 - **ADR-004:** Cliente Flutter *Zero-Trust*.
 - **ADR-005:** Cortafuegos Legal de Fase 1 en código.
 - **ADR-006:** Máquina de estados de premios (24–48 h) y portal web desacoplado (`prizes.tudominio.com`).
+- **[ADR-007](./adr_007_spike_gamelift_densidad_y_transporte.md):** Spike Amazon GameLift — Transporte WebSocket nativo (`.NET 9` Kestrel, `p95 = 13.10 ms`) y densidad multi-mesa (`150–250` mesas/contenedor).
 
-## Convención para Nuevos ADRs (`ADR-007+`)
+## Convención para Nuevos ADRs (`ADR-008+`)
 Guardar cada nueva decisión en esta carpeta como `adr_NNN_titulo_corto.md` usando las 3 secciones del **Protocolo EPSILON**:
 1. **Contexto y Decisión (Qué cambia)**
 2. **Justificación Técnica (Por qué se diseñó así)**
 3. **Consecuencias, Límites y Riesgos Operativos**
-
-*Próximo ADR programado (Cierre Sprint 1 — Angel):* `adr_007_spike_gamelift_densidad_y_transporte.md`.

@@ -55,6 +55,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Identity.Kyc.Application.Te
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApi.Gateway.Tests", "tests\WebApi.Gateway.Tests\WebApi.Gateway.Tests.csproj", "{B9AAC6EB-C23A-47A2-A3A7-66B91AE7ADDA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GameServer.Host.Tests", "tests\GameServer.Host.Tests\GameServer.Host.Tests.csproj", "{40295AED-4C12-474F-A39E-5D2F310B2D84}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -293,6 +295,18 @@ Global
 		{B9AAC6EB-C23A-47A2-A3A7-66B91AE7ADDA}.Release|x64.Build.0 = Release|Any CPU
 		{B9AAC6EB-C23A-47A2-A3A7-66B91AE7ADDA}.Release|x86.ActiveCfg = Release|Any CPU
 		{B9AAC6EB-C23A-47A2-A3A7-66B91AE7ADDA}.Release|x86.Build.0 = Release|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Debug|x64.Build.0 = Debug|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Debug|x86.Build.0 = Debug|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Release|Any CPU.Build.0 = Release|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Release|x64.ActiveCfg = Release|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Release|x64.Build.0 = Release|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Release|x86.ActiveCfg = Release|Any CPU
+		{40295AED-4C12-474F-A39E-5D2F310B2D84}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -322,5 +336,6 @@ Global
 		{BA959208-6547-484D-BEFC-53A64EEC2214} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{00D22230-CEC4-4133-B203-1CD75BC8D9BA} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{B9AAC6EB-C23A-47A2-A3A7-66B91AE7ADDA} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{40295AED-4C12-474F-A39E-5D2F310B2D84} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal
