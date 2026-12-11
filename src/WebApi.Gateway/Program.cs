@@ -3,6 +3,7 @@ using Core.Contracts.V1;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using WebApi.Gateway.Composition;
 using WebApi.Gateway.Endpoints;
+using WebApi.Gateway.Security;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 
 builder.Services.AddHealthChecks();
 builder.Services.AddIdentityGateway(builder.Configuration, builder.Environment);
+builder.Services.AddGatewayJwtAndGameLift(builder.Configuration, builder.Environment);
 
 WebApplication app = builder.Build();
 
@@ -37,6 +39,9 @@ app.Use(async (context, next) =>
     }
 });
 
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
 app.MapHealthChecks("/health/ready");
 
@@ -48,6 +53,7 @@ app.MapGet("/api/v1/contracts/meta", () => Results.Ok(new
 }));
 
 app.MapAuthEndpoints();
+app.MapGameLiftEndpoints();
 
 await app.RunAsync();
 
