@@ -13,6 +13,7 @@
 ### `02-architecture/` — Arquitectura Maestra y Decisiones (ADRs)
 - [02_plan_maestro_arquitectura_y_sprints_v2_1_0.md](./02-architecture/02_plan_maestro_arquitectura_y_sprints_v2_1_0.md) — Topología AWS + GameLift + Cloudflare, módulos `.NET 9` / `Flutter` y hoja de ruta de 6 Sprints (11 semanas).
 - [adrs/README.md](./02-architecture/adrs/README.md) — Índice de ADRs (`ADR-001` a `ADR-006` cerrados + plantilla para `ADR-007+`).
+- [diagrams/README.md](./02-architecture/diagrams/README.md) — Catálogo de 45 diagramas Mermaid: C4, capas `BETA`, dominio, ER, secuencias, estados, AWS/CI-CD, Flutter/roadmap y DR.
 
 ### `03-legal-and-finance/` — Marco Legal, Presupuesto y Compliance (Fases 1 y 2)
 - [03_marco_legal_presupuesto_y_operacion_dos_fases_v3_1_0.md](./03-legal-and-finance/03_marco_legal_presupuesto_y_operacion_dos_fases_v3_1_0.md) — Cortafuegos Fase 1 (`PLAY_CHIPS` vs `PROMO_PRIZE_USD`), reglas AML/KYC, cumplimiento Apple/Google y gatillos cuantitativos hacia Fase 2 (`REAL_TOKENS`).
@@ -34,6 +35,7 @@
 | :--- | :--- | :--- |
 | Norma de código, flujo Git, calidad o seguridad | `docs/01-governance/` | `NN_tema_normativo.md` |
 | Decisión técnica nueva (ej. protocolo WS, caché, sharding) | `docs/02-architecture/adrs/` | `adr_007_titulo_corto.md` |
+| Diagrama de contexto, contenedores, dominio, ER, flujo, estado, despliegue o DR | `docs/02-architecture/diagrams/` | `NN_tema.md` (con bloque `mermaid`) |
 | Opinión legal, países permitidos, bases de *Freerolls*, SKUs/precios | `docs/03-legal-and-finance/` | `NN_tema_legal_o_financiero.md` |
 | Contrato Día 1, asignación de equipo o acta de demo de un Sprint | `docs/04-sprints/sprint-XX/` | `01_contrato...`, `02_manual...`, `03_cierre...` |
 | Procedimiento AWS/RDS, restauración PITR, SOP de pagos/antifraude | `docs/05-operations-and-runbooks/` | `rb_01_nombre_procedimiento.md` |
