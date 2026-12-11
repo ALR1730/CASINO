@@ -1,12 +1,5 @@
 using GameServer.Host;
 
-HostApplicationBuilder builder = Host.CreateApplicationBuilder(args);
+WebApplication app = GameServerApp.Build(args);
+await app.RunAsync();
 
-builder.Logging.ClearProviders();
-builder.Logging.AddJsonConsole();
-
-builder.Services.AddSingleton(TimeProvider.System);
-builder.Services.AddHostedService<GameServerWorker>();
-
-IHost host = builder.Build();
-await host.RunAsync();
