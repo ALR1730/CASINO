@@ -51,6 +51,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Games.Poker.Domain.Tests", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Identity.Kyc.Domain.Tests", "tests\Identity.Kyc.Domain.Tests\Identity.Kyc.Domain.Tests.csproj", "{BA959208-6547-484D-BEFC-53A64EEC2214}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Identity.Kyc.Application.Tests", "tests\Identity.Kyc.Application.Tests\Identity.Kyc.Application.Tests.csproj", "{00D22230-CEC4-4133-B203-1CD75BC8D9BA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -265,6 +267,18 @@ Global
 		{BA959208-6547-484D-BEFC-53A64EEC2214}.Release|x64.Build.0 = Release|Any CPU
 		{BA959208-6547-484D-BEFC-53A64EEC2214}.Release|x86.ActiveCfg = Release|Any CPU
 		{BA959208-6547-484D-BEFC-53A64EEC2214}.Release|x86.Build.0 = Release|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Debug|x64.Build.0 = Debug|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Debug|x86.Build.0 = Debug|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Release|x64.ActiveCfg = Release|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Release|x64.Build.0 = Release|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Release|x86.ActiveCfg = Release|Any CPU
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -292,5 +306,6 @@ Global
 		{7AB9A5AA-7256-4408-AC12-A7D69740BCBE} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{265F75C2-6511-4AE6-B8A2-2204F39E1AFC} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{BA959208-6547-484D-BEFC-53A64EEC2214} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{00D22230-CEC4-4133-B203-1CD75BC8D9BA} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal
