@@ -13,7 +13,7 @@ Toda la documentación oficial, legal, arquitectónica y de sprints está centra
 | :--- | :--- |
 | **Índice Maestro** | [docs/README.md](./docs/README.md) *(incluye guía rápida para guardar futuros documentos)* |
 | **01. Gobernanza** | [01_gobernanza_ingenieria_y_estandares_alr.md](./docs/01-governance/01_gobernanza_ingenieria_y_estandares_alr.md) |
-| **02. Arquitectura** | [02_plan_maestro_arquitectura_y_sprints_v2_1_0.md](./docs/02-architecture/02_plan_maestro_arquitectura_y_sprints_v2_1_0.md) · [ADRs](./docs/02-architecture/adrs/README.md) |
+| **02. Arquitectura** | [02_plan_maestro_arquitectura_y_sprints_v2_1_0.md](./docs/02-architecture/02_plan_maestro_arquitectura_y_sprints_v2_1_0.md) · [ADRs](./docs/02-architecture/adrs/README.md) · [Diagramas C4/ER/Secuencia/Despliegue](./docs/02-architecture/diagrams/README.md) |
 | **03. Legal y Finanzas** | [03_marco_legal_presupuesto_y_operacion_dos_fases_v3_1_0.md](./docs/03-legal-and-finance/03_marco_legal_presupuesto_y_operacion_dos_fases_v3_1_0.md) |
 | **04. Sprint 1 (Activo)** | [01_contrato_ejecucion_dia_1_alpha.md](./docs/04-sprints/sprint-01/01_contrato_ejecucion_dia_1_alpha.md) · [02_manual_ejecucion_nominal_sprint_1.md](./docs/04-sprints/sprint-01/02_manual_ejecucion_nominal_sprint_1.md) |
 | **05. Operaciones / DR** | [Runbooks y SOPs](./docs/05-operations-and-runbooks/README.md) |
@@ -53,7 +53,7 @@ Toda la documentación oficial, legal, arquitectónica y de sprints está centra
 ├── .github/                            # Pipeline CI (.NET 9) y plantilla de PR (EPSILON + ZETA)
 ├── docs/                               # Centro único de documentación escalable
 │   ├── 01-governance/                  # Normativa de ingeniería y protocolos ALR
-│   ├── 02-architecture/                # Plan maestro y carpeta adrs/
+│   ├── 02-architecture/                # Plan maestro, adrs/ y diagrams/ (Mermaid)
 │   ├── 03-legal-and-finance/           # Marco regulatorio, presupuestos y compliance
 │   ├── 04-sprints/                     # Carpetas sprint-01/ .. sprint-06/
 │   └── 05-operations-and-runbooks/     # Runbooks AWS/PITR y SOPs operativos
