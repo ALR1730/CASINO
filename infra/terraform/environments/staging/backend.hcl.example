@@ -1,0 +1,5 @@
+bucket         = "alr-poker-tfstate-staging"
+key            = "staging/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "alr-poker-tfstate-lock"
+encrypt        = true
