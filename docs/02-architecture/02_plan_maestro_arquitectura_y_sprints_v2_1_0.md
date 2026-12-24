@@ -9,7 +9,10 @@
 | **Objetivo al cierre (Semana 11)** | $\ge 90\%$ funcional, endurecido y listo para lanzamiento comercial en **Fase 1** |
 | **Equipo de ejecución** | **Angel** (Arquitectura/Seguridad/Protocolos/GameServer) · **Cristian** (BD/Lógica de Juego) · **Ray** (Pagos/Ledger/Premios/KYC) · **Josué** (Frontend Completo) |
 | **Stack cerrado** | Backend & Game Servers: **C# / .NET 9** · Cliente: **Flutter** (iOS, Android, Web) · Portal de Premios: **Web segura** |
-| **Infraestructura cerrada** | **AWS** (ECS Fargate, RDS PostgreSQL Multi-AZ + PITR, ElastiCache Redis, S3, KMS, Secrets Manager) + **Amazon GameLift** + **Cloudflare** |
+| **Infraestructura vigente** | **Stack gratuito (`$0`, `ADR-008`)**: **Vercel** (Flutter Web y portal) + **Render** (`WebApi.Gateway` y `GameServer.Host` en Docker/WebSocket) + **Neon** (PostgreSQL 17) + **Supabase Storage** (avatares). Sin Redis, AWS, GameLift ni Terraform en el MVP. |
+| **Plan activo** | [`04-sprints/plan_solo_4_fases_stack_gratuito.md`](../04-sprints/plan_solo_4_fases_stack_gratuito.md) — ejecución en solitario en 4 fases |
+
+> **Nota de actualización (2026-12-22):** este documento conserva el diseño original de 4 especialistas y la topología AWS/GameLift/Cloudflare como referencia histórica. La decisión vigente es [`ADR-008`](./adrs/adr_008_stack_gratuito_vercel_render_neon_supabase.md): mismo `.NET 9`, Flutter y PostgreSQL, pero desplegado en servicios gratuitos (Vercel + Render + Neon + Supabase Storage). `ADR-001` queda superseded y `ADR-007` mantiene el protocolo WebSocket con hosting en Render.
 
 ---
 
@@ -39,9 +42,9 @@ La plataforma opera sobre **una única arquitectura técnica** construida en 11 
 
 ## 2. Registro de Decisiones Arquitectónicas Cerradas (ADRs)
 
-### ADR-001: AWS + Amazon GameLift como Infraestructura Única (PlayFab Descartado)
-* **Decisión:** Todo el ecosistema corre sobre **AWS** usando **Amazon GameLift** (*Managed Containers* con procesos `.NET 9`) para servidores autoritativos de juego.
-* **Regla de eficiencia:** Empaquetar múltiples mesas de póker por contenedor `.NET 9` (objetivo inicial: $100\text{--}250$ mesas por contenedor) validado en el Spike del Sprint 1.
+### ADR-001: AWS + Amazon GameLift como Infraestructura Única (PlayFab Descartado) — *Superseded por ADR-008*
+* **Decisión (histórica):** Todo el ecosistema corre sobre **AWS** usando **Amazon GameLift** (*Managed Containers* con procesos `.NET 9`) para servidores autoritativos de juego.
+* **Estado:** reemplazada por **ADR-008** (stack gratuito `$0`: Vercel + Render + Neon + Supabase Storage). La regla de empaquetar múltiples mesas por contenedor `.NET 9` se conserva como criterio de eficiencia.
 
 ### ADR-002: Monolito Modular en .NET 9 con Puertos Multi-Juego
 * **Decisión:** El backend central se construye como Monolito Modular bajo Clean/Onion Architecture (Protocolo `BETA`), desacoplado de `GameServer.Host`. Todo futuro juego implementa exclusivamente `Core.Gaming.Contracts`.
@@ -66,7 +69,29 @@ La plataforma opera sobre **una única arquitectura técnica** construida en 11 
 
 ## 3. Arquitectura de Referencia
 
-### 3.1 Topología Cloud (AWS + Cloudflare)
+### 3.1 Topología Vigente (Stack Gratuito — `ADR-008`)
+
+```text
+[ Flutter Web: Vercel ]                [ Portal Web: prizes.tudominio.com (Vercel) ]
+            |                                          |
+            +--------------------+---------------------+
+                                 v
+              [ Render: WebApi.Gateway (.NET 9 Docker, HTTPS) ]
+                                 |
+                                 +--> [ Render: GameServer.Host (WebSocket TLS) ]
+                                 |          (reemplaza a Amazon GameLift)
+                                 v
+              [ Neon: PostgreSQL 17 (endpoint pooled, migraciones 001/002) ]
+                                 |
+                                 +--> [ Supabase Storage: avatares (URL firmada) ]
+                                 +--> [ Stripe Sandbox: Carril A, webhook idempotente ]
+                                 +--> [ Env vars Render/Vercel + GitHub Secrets ]
+                                 +--> [ GitHub Actions: build / test / format / deploy ]
+```
+
+> La topología AWS + Cloudflare que sigue se conserva como referencia histórica del diseño original (ver `ADR-001` superseded).
+
+### 3.1.1 Topología Histórica (AWS + Cloudflare — referencia)
 
 ```text
 [ Flutter: iOS / Android / Web ]          [ Portal Web: prizes.tudominio.com ]
@@ -97,7 +122,7 @@ La plataforma opera sobre **una única arquitectura técnica** construida en 11 
 src/
 |-- BuildingBlocks/
 |   |-- Core.Domain/              # [Angel] Entity, ValueObject, UUIDv7, Result<T>, IDomainEvent
-|   |-- Core.Infrastructure/      # [Angel + Cristian] Persistence base, Outbox, Telemetry, Redis, FeatureFlags
+|   |-- Core.Infrastructure/      # [Angel] Persistence base (Npgsql), Outbox, Telemetry, FeatureFlags
 |   `-- Core.Gaming.Contracts/    # [Angel] IGameEngine, IGameSession, ISecureRng, PlayerAction, MatchResult
 |-- Modules/
 |   |-- Identity.Kyc/             # [Angel] Auth JWT (<=15m), Refresh Rotation, 18+, SMS/OTP
@@ -105,15 +130,15 @@ src/
 |   |-- Finance.Ledger/           # [Ray]   Doble Partida (PLAY_CHIPS | PROMO_PRIZE_USD | REAL_TOKENS),
 |   |                             #         IAP/Stripe Validator, PrizePayoutStateMachine, IPayoutProvider,
 |   |                             #         IPaymentGateway (puerto Fase 2)
-|   |-- Competition.Arena/        # [Angel] Orquestación de sesiones GameLift, control salas privadas
+|   |-- Competition.Arena/        # [Angel] Coordinación de sesiones en GameServer.Host, control salas privadas
 |   |                             # [Cristian] Motor Sit & Go / Freerolls, Lobby Redis, persistencia torneos
 |   |-- Social.Profile/           # [Cristian] Esquemas/queries de perfil, XP, stats, historial, amigos, rankings Redis
-|   |                             # [Angel]   S3 Presigned URLs (MIME real), moderación y rate-limit de chat
+|   |                             # [Angel]   Supabase Storage URLs firmadas (MIME real), moderación y rate-limit de chat
 |   |-- Security.AntiFraud/       # [Angel]   Device fingerprint, IP velocity, bloqueo duplicados, reglas 24-48h
 |   |                             # [Cristian] Tablas y consultas de auditoría antifraude
 |   `-- Games.Poker/              # [Cristian] Domain puro: Deck, HandEvaluator (7 cartas), PotManager (Side-Pots), reglas
 |                                 # [Angel]    Application en vivo: turnos autoritativos, timers, reconexión, ISecureRng
-|-- GameServer.Host/              # [Angel] Host autoritativo .NET 9 + Amazon GameLift Server SDK
+|-- GameServer.Host/              # [Angel] Host autoritativo .NET 9 + WebSocket nativo (Render en stack gratuito)
 `-- WebApi.Gateway/               # [Angel] Endpoints API, validación de entrada, cero lógica de negocio
 ```
 

@@ -50,6 +50,7 @@ public static class LedgerErrorCodes
     public const string InvalidIdempotencyKey = "INVALID_IDEMPOTENCY_KEY";
     public const string InvalidCorrelationId = "INVALID_CORRELATION_ID";
     public const string InsufficientEntries = "INSUFFICIENT_ENTRIES";
+    public const string SystemAccountNotFound = "SYSTEM_ACCOUNT_NOT_FOUND";
 }
 
 public sealed class LedgerAccount : Entity<Guid>
@@ -158,6 +159,21 @@ public sealed class LedgerAccount : Entity<Guid>
         return Result.Success();
     }
 
+    public static LedgerAccount Rehydrate(
+        Guid id,
+        Guid? ownerUserId,
+        LedgerAccountType accountType,
+        CurrencyDomain domain,
+        bool allowNegative,
+        long cachedBalance,
+        long version,
+        DateTimeOffset createdAtUtc) =>
+        new(id, ownerUserId, accountType, domain, allowNegative, createdAtUtc)
+        {
+            CachedBalance = cachedBalance,
+            Version = version
+        };
+
     internal static bool IsSystemAccountType(LedgerAccountType accountType) =>
         accountType is LedgerAccountType.SystemChipIssuance
             or LedgerAccountType.MarketingPrizePool
@@ -265,6 +281,17 @@ public sealed class LedgerTransaction : AggregateRoot<Guid>
                 createdAtUtc,
                 entries.AsReadOnly()));
     }
+
+    public static LedgerTransaction Rehydrate(
+        Guid id,
+        string idempotencyKey,
+        LedgerTransactionType transactionType,
+        CurrencyDomain domain,
+        Guid? referenceId,
+        Guid correlationId,
+        DateTimeOffset createdAtUtc,
+        IReadOnlyList<LedgerEntry> entries) =>
+        new(id, idempotencyKey, transactionType, domain, referenceId, correlationId, createdAtUtc, entries);
 
     private static Result ValidateHeader(
         string? idempotencyKey,

@@ -1,0 +1,73 @@
+envVarGroups:
+  - name: alr-poker-backend-config
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: ASPNETCORE_URLS
+        value: "http://+:10000"
+      - key: Identity__Persistence
+        value: Postgres
+      - key: Database__AutoMigrate
+        value: "true"
+      - key: Jwt__Issuer
+        value: alr-poker-platform
+      - key: Jwt__Audience
+        value: alr-poker-platform-clients
+  - name: alr-poker-backend-secrets
+    envVars:
+      - key: Jwt__SigningKey
+        generateValue: true
+      - key: GameLift__TicketSigningKey
+        generateValue: true
+
+services:
+  - type: web
+    name: alr-poker-gateway
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./src/WebApi.Gateway/Dockerfile
+    healthCheckPath: /health/ready
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - src/WebApi.Gateway/**
+        - src/Composition/**
+        - src/BuildingBlocks/**
+        - src/Modules/Identity.Kyc/**
+        - src/Modules/Finance.Ledger/**
+        - src/Modules/Games.Poker/**
+        - migrations/**
+        - Directory.Build.props
+    envVars:
+      - fromGroup: alr-poker-backend-config
+      - fromGroup: alr-poker-backend-secrets
+      - key: ConnectionStrings__Postgres
+        sync: false
+      - key: GameLift__WebSocketEndpoint
+        value: "wss://alr-poker-gameserver.onrender.com/ws/game"
+
+  - type: web
+    name: alr-poker-gameserver
+    runtime: docker
+    plan: free
+    region: virginia
+    branch: main
+    dockerContext: .
+    dockerfilePath: ./src/GameServer.Host/Dockerfile
+    healthCheckPath: /health/ready
+    autoDeployTrigger: checksPass
+    buildFilter:
+      paths:
+        - src/GameServer.Host/**
+        - src/BuildingBlocks/Core.Domain/**
+        - src/BuildingBlocks/Core.Gaming.Contracts/**
+        - src/Modules/Games.Poker/**
+        - Directory.Build.props
+    envVars:
+      - fromGroup: alr-poker-backend-config
+      - fromGroup: alr-poker-backend-secrets
+      - key: GameLift__WebSocketEndpoint
+        value: "wss://alr-poker-gameserver.onrender.com/ws/game"

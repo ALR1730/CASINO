@@ -1,4 +1,6 @@
-# Infraestructura como Código — AWS + Cloudflare (Propiedad: Angel)
+# Infraestructura como Código — AWS + Cloudflare (LEGADO / OPCIONAL)
+
+> **No usar en el MVP.** El stack vigente es gratuito (`$0`): **Vercel + Render + Neon + Supabase Storage**, definido en [`ADR-008`](../../docs/02-architecture/adrs/adr_008_stack_gratuito_vercel_render_neon_supabase.md). Este directorio se conserva solo como referencia histórica; no forma parte del camino crítico ni del despliegue actual.
 
 Arquitectura IaC modular para **AlrPokerPlatform** en `AWS` + `Cloudflare`:
 - `modules/network/`: VPC, subredes públicas/privadas en 2 AZ, NAT Gateway y Security Groups mínimos.

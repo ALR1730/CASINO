@@ -1,5 +1,7 @@
+using Finance.Ledger.Application;
 using Identity.Kyc.Application;
 using Identity.Kyc.Domain;
+using Platform.Composition.Postgres;
 using WebApi.Gateway.Security;
 
 namespace WebApi.Gateway.Composition;
@@ -30,8 +32,7 @@ internal static class IdentityServiceRegistration
         }
         else if (string.Equals(persistenceMode, "Postgres", StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidOperationException(
-                "Identity:Persistence=Postgres requiere adaptadores reales de infraestructura registrados por el composition root.");
+            services.AddPostgresPersistence(configuration);
         }
         else
         {
@@ -52,7 +53,10 @@ internal static class IdentityServiceRegistration
         services.AddSingleton<IUserRepository, InMemoryUserRepository>();
         services.AddSingleton<ICountryFeatureFlagRepository>(flags);
         services.AddSingleton<IRefreshTokenRepository, InMemoryRefreshTokenRepository>();
-        services.AddSingleton<IWelcomeWalletProvisioner, InMemoryWelcomeWalletProvisioner>();
         services.AddSingleton<IIdentityUnitOfWork, InMemoryIdentityUnitOfWork>();
+        services.AddSingleton<ILedgerRepository, InMemoryLedgerRepository>();
+        services.AddScoped<WelcomeWalletProvisioningService>();
+        services.AddScoped<IWelcomeWalletProvisioner, InMemoryWelcomeWalletProvisionerAdapter>();
+        services.AddScoped<WalletQueryService>();
     }
 }

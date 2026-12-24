@@ -163,6 +163,14 @@ public sealed class CountryFeatureFlags : ValueObject
                 updatedAtUtc));
     }
 
+    public static CountryFeatureFlags Rehydrate(
+        string countryCode,
+        bool socialEnabled,
+        bool freerollsEnabled,
+        bool realMoneyEnabled,
+        DateTimeOffset updatedAtUtc) =>
+        new(countryCode, socialEnabled, freerollsEnabled, realMoneyEnabled, updatedAtUtc);
+
     protected override IEnumerable<object?> GetEqualityComponents()
     {
         yield return CountryCode;
@@ -267,6 +275,27 @@ public sealed class User : AggregateRoot<Guid>
                 birthDate,
                 normalizedCountryCode,
                 registeredAtUtc));
+    }
+
+    public static User Rehydrate(
+        Guid id,
+        string email,
+        string displayName,
+        string passwordHash,
+        DateOnly birthDate,
+        string countryCode,
+        KycStatus kycState,
+        bool isActive,
+        DateTimeOffset createdAtUtc,
+        DateTimeOffset updatedAtUtc)
+    {
+        var user = new User(id, email, displayName, passwordHash, birthDate, countryCode, createdAtUtc)
+        {
+            KycState = kycState,
+            IsActive = isActive,
+            UpdatedAtUtc = updatedAtUtc
+        };
+        return user;
     }
 }
 
@@ -394,5 +423,24 @@ public sealed class RefreshToken : Entity<Guid>
         RevokedAtUtc = rotatedAtUtc;
         ReplacedByTokenId = nextTokenResult.Value.Id;
         return nextTokenResult;
+    }
+
+    public static RefreshToken Rehydrate(
+        Guid id,
+        Guid userId,
+        Guid tokenFamilyId,
+        string tokenHash,
+        DateTimeOffset expiresAtUtc,
+        DateTimeOffset? revokedAtUtc,
+        Guid? replacedByTokenId,
+        string createdIp,
+        DateTimeOffset createdAtUtc)
+    {
+        var token = new RefreshToken(id, userId, tokenFamilyId, tokenHash, expiresAtUtc, createdIp, createdAtUtc)
+        {
+            RevokedAtUtc = revokedAtUtc,
+            ReplacedByTokenId = replacedByTokenId
+        };
+        return token;
     }
 }

@@ -10,5 +10,9 @@
     <ProjectReference Include="..\Modules\Identity.Kyc\Identity.Kyc.Application\Identity.Kyc.Application.csproj" />
     <ProjectReference Include="..\Modules\Finance.Ledger\Finance.Ledger.Application\Finance.Ledger.Application.csproj" />
     <ProjectReference Include="..\Modules\Games.Poker\Games.Poker.Application\Games.Poker.Application.csproj" />
+    <ProjectReference Include="..\Composition\Platform.Composition.Postgres\Platform.Composition.Postgres.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\migrations\*.sql" Link="migrations\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

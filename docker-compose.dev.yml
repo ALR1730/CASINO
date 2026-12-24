@@ -13,7 +13,7 @@ services:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./migrations/001_sprint1_identity_and_ledger.sql:/docker-entrypoint-initdb.d/001_sprint1_identity_and_ledger.sql:ro
+      - ./migrations:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-alr_dev_user} -d $${POSTGRES_DB:-alr_poker_dev}"]
       interval: 5s

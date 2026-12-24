@@ -1,4 +1,3 @@
-using Core.Domain;
 using Identity.Kyc.Application;
 using Identity.Kyc.Domain;
 
@@ -25,12 +24,6 @@ internal sealed class InMemoryCountryFeatureFlagRepository : ICountryFeatureFlag
             return Task.FromResult(flags);
         }
     }
-}
-
-internal sealed class InMemoryWelcomeWalletProvisioner : IWelcomeWalletProvisioner
-{
-    public Task<Result> ProvisionAsync(Guid userId, string idempotencyKey, CancellationToken cancellationToken = default) =>
-        Task.FromResult(Result.Success());
 }
 
 internal sealed class InMemoryIdentityUnitOfWork : IIdentityUnitOfWork

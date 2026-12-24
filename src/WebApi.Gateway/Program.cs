@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Core.Contracts.V1;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Platform.Composition.Postgres;
 using WebApi.Gateway.Composition;
 using WebApi.Gateway.Endpoints;
 using WebApi.Gateway.Security;
@@ -20,6 +21,8 @@ builder.Services.AddIdentityGateway(builder.Configuration, builder.Environment);
 builder.Services.AddGatewayJwtAndGameLift(builder.Configuration, builder.Environment);
 
 WebApplication app = builder.Build();
+
+await app.Services.ApplyPostgresMigrationsAsync(builder.Configuration, app.Environment);
 
 const string CorrelationIdHeader = "X-Correlation-Id";
 
@@ -53,6 +56,7 @@ app.MapGet("/api/v1/contracts/meta", () => Results.Ok(new
 }));
 
 app.MapAuthEndpoints();
+app.MapWalletEndpoints();
 app.MapGameLiftEndpoints();
 
 await app.RunAsync();

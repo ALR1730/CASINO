@@ -5,6 +5,11 @@
 
 BEGIN;
 
+CREATE TABLE IF NOT EXISTS schema_migrations (
+    filename TEXT PRIMARY KEY,
+    applied_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 -- ----------------------------------------------------------------------------
 -- 1. TIPOS DE DOMINIO
 -- ----------------------------------------------------------------------------
@@ -236,5 +241,9 @@ VALUES
     ('01937800-0000-7000-8000-000000000001', NULL, 'SYSTEM_CHIP_ISSUANCE', 'PLAY_CHIPS', TRUE),
     ('01937800-0000-7000-8000-000000000002', NULL, 'MARKETING_PRIZE_POOL', 'PROMO_PRIZE_USD', TRUE),
     ('01937800-0000-7000-8000-000000000003', NULL, 'PLATFORM_REVENUE', 'PLAY_CHIPS', FALSE);
+
+INSERT INTO schema_migrations (filename)
+VALUES ('001_sprint1_identity_and_ledger.sql')
+ON CONFLICT (filename) DO NOTHING;
 
 COMMIT;

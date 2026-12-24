@@ -7,8 +7,51 @@ public interface ILedgerRepository
 {
     Task<LedgerTransaction?> FindByIdempotencyKeyAsync(string idempotencyKey, CancellationToken cancellationToken = default);
 
-    Task AppendTransactionAsync(LedgerTransaction transaction, CancellationToken cancellationToken = default);
+    Task<LedgerAccount?> FindSystemAccountAsync(
+        LedgerAccountType accountType,
+        CurrencyDomain domain,
+        CancellationToken cancellationToken = default);
+
+    Task<LedgerAccount?> FindUserAccountAsync(
+        Guid ownerUserId,
+        LedgerAccountType accountType,
+        CurrencyDomain domain,
+        CancellationToken cancellationToken = default);
+
+    Task<LedgerAccount> EnsureUserAccountAsync(LedgerAccount account, CancellationToken cancellationToken = default);
+
+    Task AppendTransactionAsync(
+        LedgerTransaction transaction,
+        IReadOnlyCollection<LedgerAccount> affectedAccounts,
+        CancellationToken cancellationToken = default);
+
+    Task<IReadOnlyList<LedgerAccount>> ListUserAccountsAsync(Guid ownerUserId, CancellationToken cancellationToken = default);
+
+    Task<WalletMovementPage> ListUserMovementsAsync(
+        Guid ownerUserId,
+        int limit,
+        Guid? beforeEntryId,
+        CancellationToken cancellationToken = default);
 }
+
+public sealed record WalletMovement(
+    Guid EntryId,
+    Guid TransactionId,
+    LedgerTransactionType TransactionType,
+    CurrencyDomain CurrencyDomain,
+    EntryDirection Direction,
+    long AmountMinorUnits,
+    DateTimeOffset CreatedAtUtc);
+
+public sealed record WalletMovementPage(IReadOnlyList<WalletMovement> Items, Guid? NextCursor);
+
+public sealed record WalletBalancesSnapshot(
+    Guid UserId,
+    long PlayChipsAvailable,
+    long PlayChipsInPlayEscrow,
+    long PromoPrizeUsdCentsAvailable,
+    long PromoPrizeUsdCentsPendingAudit,
+    bool RealTokensEnabled);
 
 public interface IPaymentGateway
 {

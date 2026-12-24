@@ -9,11 +9,17 @@ docs/04-sprints/sprint-XX/
 └── 03_acta_cierre_y_metricas_sprint_XX.md     # Evidencia de Demo E2E en Staging, cobertura TDD, p95 y pendientes
 ```
 
-## Estado de Sprints (Horizonte: 11 Semanas)
+## Plan Vigente en Solitario (4 Fases)
+
+- [plan_solo_4_fases_stack_gratuito.md](./plan_solo_4_fases_stack_gratuito.md) — Hoja de ruta activa para un solo desarrollador con **Vercel + Render + Neon + Supabase Storage** (coste `$0`, ver `ADR-008`).
+
+## Estado de Sprints (Horizonte histórico: 11 Semanas — plan de 4 especialistas)
+
+> Los sprints siguientes describen el plan original de 4 personas y AWS/GameLift; el camino activo es el plan en solitario anterior.
 
 | Carpeta | Ventana | Estado | Objetivo Principal |
 | :--- | :--- | :---: | :--- |
-| [sprint-01/](./sprint-01/) | Semana 1 (1 sem) | **En Curso** | Esqueleto vivo E2E, AWS/Cloudflare, Auth 18+, Billetera `10k PLAY_CHIPS` y Spike GameLift. |
+| [sprint-01/](./sprint-01/) | Semana 1 (1 sem) | **Referencia histórica** | Esqueleto vivo E2E (documento original AWS/Cloudflare), Auth 18+, Billetera `10k PLAY_CHIPS` y Spike GameLift. |
 | `sprint-02/` | Semanas 2–3 (2 sem) | Pendiente | Mesa jugable Texas Hold'em (2–9 jugadores), `PotManager` (*side-pots*), Buy-In/Cash-Out atómico y reconexión. |
 | `sprint-03/` | Semanas 4–5 (2 sem) | Pendiente | Monetización Carril A (Stripe + Apple IAP + Google Play), VIP, `hand_histories` y reconciliación ante caídas. |
 | `sprint-04/` | Semanas 6–7 (2 sem) | Pendiente | Lobby en vivo, Arena, Sit & Go, Salas Privadas y motor de *Freerolls* promocionales (Carril B + SMS/OTP). |
