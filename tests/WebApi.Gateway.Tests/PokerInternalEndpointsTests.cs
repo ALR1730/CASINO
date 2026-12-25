@@ -4,8 +4,8 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using Core.Contracts.V1;
-using Microsoft.AspNetCore.Http;
 using Core.Gaming.Contracts;
+using Microsoft.AspNetCore.Http;
 using Xunit;
 
 namespace WebApi.Gateway.Tests;
