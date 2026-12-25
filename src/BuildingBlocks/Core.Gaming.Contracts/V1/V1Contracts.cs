@@ -108,3 +108,32 @@ public sealed record TableStateSnapshotEvent(
     int? ActiveSeatIndex,
     DateTimeOffset? TurnDeadlineUtc,
     IReadOnlyList<SeatSnapshotDto> Seats);
+
+public sealed record PokerActionRequest(
+    string? Type,
+    string? ActionType,
+    long AmountChips,
+    Guid? IdempotencyKey,
+    long? SequenceNumber,
+    long? ClientTimestampUnixMs);
+
+public sealed record PokerPotAwardDto(
+    Guid PlayerId,
+    long AmountChips,
+    int PotIndex);
+
+public sealed record PokerNetDeltaDto(
+    Guid PlayerId,
+    long DeltaChips);
+
+public sealed record PokerHandResultEvent(
+    Guid TableId,
+    long HandNumber,
+    string EndReason,   // "FOLD" | "SHOWDOWN"
+    IReadOnlyList<PokerPotAwardDto> Awards,
+    IReadOnlyList<PokerNetDeltaDto> NetDeltas);
+
+public sealed record RealtimeErrorEvent(
+    string Code,
+    string Message,
+    Guid? IdempotencyKey = null);

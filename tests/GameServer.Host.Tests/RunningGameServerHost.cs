@@ -44,11 +44,11 @@ internal sealed class RunningGameServerHost : IAsyncDisposable
         return new RunningGameServerHost(app, httpUri, wsUri);
     }
 
-    public string IssueTicket(Guid? tableId = null, Guid? playerId = null) =>
+    public string IssueTicket(Guid? tableId = null, Guid? playerId = null, string mode = GameSessionModes.SpikeEcho) =>
         _ticketIssuer.Issue(
             playerId ?? Guid.CreateVersion7(),
             tableId ?? Guid.CreateVersion7(),
-            GameSessionModes.SpikeEcho).Value.PlayerSessionId;
+            mode).Value.PlayerSessionId;
 
     public async ValueTask DisposeAsync()
     {

@@ -2,6 +2,7 @@ using System.Net.WebSockets;
 using Core.Contracts.V1;
 using Core.Domain;
 using Core.Gaming.Contracts;
+using Games.Poker.Application;
 
 namespace GameServer.Host;
 
@@ -16,7 +17,9 @@ internal static class SpikeWebSocketEndpoints
             HttpContext context,
             IGameSessionTicketVerifier ticketVerifier,
             SpikeTableRegistry registry,
-            GameServerWorker worker) =>
+            GameServerWorker worker,
+            PokerRoomManager pokerRooms,
+            PokerConnectionRegistry pokerConnections) =>
         {
             string? rawTicket = context.Request.Headers[TicketHeaderName].FirstOrDefault()
                 ?? context.Request.Query[TicketQueryParam].FirstOrDefault();
@@ -43,6 +46,17 @@ internal static class SpikeWebSocketEndpoints
 
             using IDisposable lease = registry.OpenSession(verified.Value);
             using WebSocket socket = await context.WebSockets.AcceptWebSocketAsync();
+            if (!string.Equals(verified.Value.GameMode, GameSessionModes.SpikeEcho, StringComparison.Ordinal))
+            {
+                await PokerWebSocketHandler.RunAsync(
+                    socket,
+                    verified.Value,
+                    pokerRooms,
+                    pokerConnections,
+                    context.RequestAborted);
+                return Results.Empty;
+            }
+
             await SpikeWebSocketHandler.RunEchoLoopAsync(socket, worker, registry, context.RequestAborted);
             return Results.Empty;
         });

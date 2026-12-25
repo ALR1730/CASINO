@@ -41,6 +41,7 @@ public static class PostgresPersistenceServiceCollectionExtensions
         services.AddScoped<WelcomeWalletProvisioningService>();
         services.AddScoped<IWelcomeWalletProvisioner, PostgresWelcomeWalletProvisionerAdapter>();
         services.AddScoped<WalletQueryService>();
+        services.AddScoped<TableEscrowService>();
 
         services.AddHealthChecks().AddCheck<PostgresReadinessHealthCheck>("postgres");
         return services;

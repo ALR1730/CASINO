@@ -58,6 +58,7 @@ app.MapGet("/api/v1/contracts/meta", () => Results.Ok(new
 app.MapAuthEndpoints();
 app.MapWalletEndpoints();
 app.MapGameLiftEndpoints();
+app.MapPokerInternalEndpoints();
 
 await app.RunAsync();
 

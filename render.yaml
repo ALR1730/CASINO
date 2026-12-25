@@ -71,3 +71,5 @@ services:
       - fromGroup: alr-poker-backend-secrets
       - key: GameLift__WebSocketEndpoint
         value: "wss://alr-poker-gameserver-4dnj.onrender.com/ws/game"
+      - key: Poker__LedgerBaseUrl
+        value: "https://alr-poker-gateway-4dnj.onrender.com"

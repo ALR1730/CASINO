@@ -58,5 +58,6 @@ internal static class IdentityServiceRegistration
         services.AddScoped<WelcomeWalletProvisioningService>();
         services.AddScoped<IWelcomeWalletProvisioner, InMemoryWelcomeWalletProvisionerAdapter>();
         services.AddScoped<WalletQueryService>();
+        services.AddScoped<TableEscrowService>();
     }
 }

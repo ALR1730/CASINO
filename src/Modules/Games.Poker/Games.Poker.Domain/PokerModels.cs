@@ -193,6 +193,27 @@ public sealed class Deck
         return new Deck(Array.AsReadOnly(cards));
     }
 
+    public static Result<Deck> CreateFromCards(IReadOnlyList<Card> cards)
+    {
+        if (cards is null || cards.Count == 0)
+        {
+            return Result.Failure<Deck>(
+                new DomainError(PokerErrorCodes.InvalidCardValue, "La lista de cartas no puede estar vacía."));
+        }
+
+        var unique = new HashSet<Card>();
+        foreach (Card card in cards)
+        {
+            if (!unique.Add(card))
+            {
+                return Result.Failure<Deck>(
+                    new DomainError(PokerErrorCodes.InvalidCardValue, "La lista de cartas contiene duplicados."));
+            }
+        }
+
+        return Result.Success(new Deck(Array.AsReadOnly(cards.ToArray())));
+    }
+
     public Result<Deck> Shuffle(Func<int, int> randomIndexExclusive)
     {
         if (randomIndexExclusive is null)
