@@ -51,6 +51,12 @@ public static class InternalRequestSigner
             return false;
         }
 
+        if (unixSeconds < DateTimeOffset.MinValue.ToUnixTimeSeconds()
+            || unixSeconds > DateTimeOffset.MaxValue.ToUnixTimeSeconds())
+        {
+            return false;
+        }
+
         DateTimeOffset requestTime = DateTimeOffset.FromUnixTimeSeconds(unixSeconds);
         TimeSpan allowed = tolerance ?? DefaultTolerance;
         return (nowUtc - requestTime).Duration() <= allowed;

@@ -73,3 +73,5 @@ services:
         value: "wss://alr-poker-gameserver-4dnj.onrender.com/ws/game"
       - key: Poker__LedgerBaseUrl
         value: "https://alr-poker-gateway-4dnj.onrender.com"
+      - key: Poker__TurnTimeoutSeconds
+        value: "30"
