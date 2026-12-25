@@ -55,6 +55,8 @@ Invoke-RestMethod "$gateway/api/v1/wallet/balances" -Headers @{ Authorization = 
 
 Verificación: `/health/ready` responde `Healthy`; el registro devuelve sesión; la billetera devuelve `playChipsAvailable = 10000` y `realTokensEnabled = false`.
 
+**Estado:** verificado el 2026-12-25 contra Render + Neon: `register`, `login`, `wallet/balances` y `wallet/transactions` correctos; el ticket de `gamelift/sessions` devuelve `wss://alr-poker-gameserver-4dnj.onrender.com/ws/game` y el WebSocket respondió `SpikePongEvent` con el `sequenceNumber` enviado.
+
 ## 5. Vincular Vercel cuando exista el cliente web
 
 El `Flutter Web` y `web_portal/prizes_portal` aún no contienen una app construible; no se crea un proyecto Vercel vacío. Cuando exista el build estático, vincular `ALR1730/CASINO` en Vercel y configurar la URL pública del Gateway de Render.
