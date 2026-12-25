@@ -47,7 +47,7 @@ services:
       - key: ConnectionStrings__Postgres
         sync: false
       - key: GameLift__WebSocketEndpoint
-        value: "wss://alr-poker-gameserver.onrender.com/ws/game"
+        value: "wss://alr-poker-gameserver-4dnj.onrender.com/ws/game"
 
   - type: web
     name: alr-poker-gameserver
@@ -70,4 +70,4 @@ services:
       - fromGroup: alr-poker-backend-config
       - fromGroup: alr-poker-backend-secrets
       - key: GameLift__WebSocketEndpoint
-        value: "wss://alr-poker-gameserver.onrender.com/ws/game"
+        value: "wss://alr-poker-gameserver-4dnj.onrender.com/ws/game"

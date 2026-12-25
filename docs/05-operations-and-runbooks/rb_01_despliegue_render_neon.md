@@ -31,12 +31,14 @@ Render crea automáticamente dos servicios gratuitos (`alr-poker-gateway` con `s
 
 Verificación: ambos servicios quedan en estado `Live`; si el primer arranque tarda, esperar el *cold start* del plan free.
 
+**Estado:** Blueprint `alr-poker` (`exs-dcn5pe2vcj2c73clh7h0`) creado y aplicado con el repositorio público `ALR1730/CASINO`; `alr-poker-gateway-4dnj` (`https://alr-poker-gateway-4dnj.onrender.com`) y `alr-poker-gameserver-4dnj` (`https://alr-poker-gameserver-4dnj.onrender.com`) están `Live`, con `ConnectionStrings__Postgres` cargado y `/health/live` y `/health/ready` en `200 Healthy`.
+
 ## 4. Verificar el despliegue extremo a extremo
 
 Si la URL pública de `alr-poker-gameserver` no es `wss://alr-poker-gameserver.onrender.com/ws/game` (por ejemplo, Render añade un sufijo), actualizar `GameLift__WebSocketEndpoint` en `alr-poker-gateway` con la URL real y redeployar.
 
 ```powershell
-$gateway = "https://alr-poker-gateway.onrender.com"
+$gateway = "https://alr-poker-gateway-4dnj.onrender.com"
 Invoke-RestMethod "$gateway/health/live"
 Invoke-RestMethod "$gateway/health/ready"
 
